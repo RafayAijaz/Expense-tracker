@@ -1,10 +1,21 @@
+import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
+import 'package:flutter/material.dart';
+
+final formatter = DateFormat.yMd();
 
 // for custom unique string for each expense
 const uuid = Uuid();
 
 //for predefined values of expenses
 enum Category { food, leisure, travel, work }
+
+const categoryIcons = {
+  Category.food: Icons.lunch_dining,
+  Category.travel: Icons.flight_takeoff,
+  Category.leisure: Icons.movie,
+  Category.work: Icons.work,
+};
 
 class Expense {
   Expense({
@@ -19,4 +30,8 @@ class Expense {
   final double amount;
   final DateTime date;
   final Category category;
+
+  String get formattedDate{
+    return formatter.format(date);
+  }
 }

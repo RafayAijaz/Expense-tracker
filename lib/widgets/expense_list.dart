@@ -1,4 +1,5 @@
 import 'package:expense_tracker/model/expense.dart';
+import 'package:expense_tracker/widgets/expense_item.dart';
 import 'package:flutter/material.dart';
 
 class ExpenseList extends StatelessWidget {
@@ -14,7 +15,8 @@ class ExpenseList extends StatelessWidget {
     return ListView.builder(
       itemCount: expenses.length,
       itemBuilder: (context, index){
-      return Text(expenses[index].title);
+        final expenseItem = expenses[index];
+      return ExpenseItem(expense: expenseItem,);
     });
   }
 }
